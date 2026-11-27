@@ -1,252 +1,247 @@
-Enterprise Customer Interaction Intelligence Platform
-Overview
-The Enterprise Customer Interaction Intelligence Platform is a production-style multimodal Generative AI project that demonstrates how Large Language Models (LLMs) can process different types of unstructured business data and convert them into structured, analysis-ready outputs.
-The project accepts customer call recordings and business documents as input, extracts meaningful business information using multimodal LLMs, and exports the results as structured CSV files.
-The primary objective of this project is to demonstrate how enterprise AI workflows can be built using reusable components instead of writing one-off scripts for every use case.
+# Multimodal Customer Interaction Intelligence
 
-Project Objective
-Organizations receive large volumes of unstructured information every day in the form of:
-Customer support calls
-Business conversations
-Invoices
-PDF documents
-Reports
-Analyzing these manually is time consuming and inconsistent.
-This project automates the complete workflow by:
-Processing audio recordings
-Processing business documents
-Sending data to an LLM
-Extracting structured business information
-Saving the results for downstream analytics
+A production-style Generative AI pipeline that transforms customer call recordings and business documents into validated, analysis-ready data.
 
-Key Features
-Multimodal AI pipeline
-Audio understanding using LLMs
-Document understanding using LLMs
-Structured JSON extraction with Pydantic
-CSV export for analytics
-Retry mechanism for API failures
-Rate limiting
-API cost tracking
-Centralized logging
-Modular and reusable architecture
+The project demonstrates how multimodal inputs can be processed through reusable AI components instead of isolated scripts. It analyzes customer-support audio, extracts invoice data from documents, validates model responses with Pydantic, and exports the results to CSV for reporting or downstream analytics.
 
-Project Structure
-Enterprise-Customer-Interaction-Intelligence/
+## What it does
 
-│
-├── data/
-│   ├── input/
-│   │   ├── audio/
-│   │   └── documents/
-│   │
-│   └── output/
-│       ├── customer_call_analysis.csv
-│       └── customer_document_analysis.csv
-│
-├── prompts/
-│   ├── audio_prompt.txt
-│   └── document_prompt.txt
-│
-├── src/
-│   ├── audio_processor.py
-│   ├── document_processor.py
-│   ├── llm_manager.py
-│   ├── logger.py
-│   ├── retry_handler.py
-│   ├── rate_limiter.py
-│   ├── cost_tracker.py
-│   ├── config.py
-│   ├── utils.py
-│   └── schemas/
-│
-├── notebooks/
-│
-├── logs/
-│
-├── main.py
-│
-└── README.md
+The application runs two workflows:
 
-Pipeline Workflow
-Audio Pipeline
-Customer Call (.wav)
-        │
-        ▼
-Audio Processor
-        │
-        ▼
-Multimodal LLM
-        │
-        ▼
-Structured Output
-        │
-        ▼
-customer_call_analysis.csv
-The audio pipeline extracts:
-Customer Name
-Issue Category
-Summary
-Resolution
-Sentiment
+1. **Customer call intelligence**
+   - Processes WAV call recordings
+   - Identifies the customer and issue category
+   - Produces a concise conversation summary
+   - Extracts the resolution and customer sentiment
 
-Document Pipeline
-Invoice / PDF
-      │
-      ▼
-Document Processor
-      │
-      ▼
-Multimodal LLM
-      │
-      ▼
-Structured Output
-      │
-      ▼
-customer_document_analysis.csv
-The document pipeline extracts:
-Invoice Number
-Invoice Date
-Vendor Name
-Total Amount
+2. **Document intelligence**
+   - Processes invoices and supported business documents
+   - Extracts the invoice number, date, vendor, and total amount
+   - Validates the extracted fields before export
 
-Project Architecture
-                    +--------------------+
-                    |    Input Files     |
-                    +--------------------+
-                      |              |
-                      |              |
-              Audio Files      Documents
-                      |              |
-                      ▼              ▼
-            Audio Processor   Document Processor
-                      |              |
-                      +-------+------+
-                              |
-                              ▼
-                       LLM Manager
-                              |
-          +-------------------+-------------------+
-          |                   |                   |
-          ▼                   ▼                   ▼
-     Retry Handler      Rate Limiter      Cost Tracker
-                              |
-                              ▼
-                      Structured Response
-                              |
-                              ▼
-                    CSV Output Files
+Both workflows share centralized model access, retry handling, rate limiting, logging, and API cost tracking.
 
-Core Components
-Audio Processor
-Responsible for processing customer call recordings and sending them to the LLM.
+## Key capabilities
 
-Document Processor
-Processes business documents such as invoices and extracts structured information.
+- Multimodal audio and document processing
+- Structured output validation with Pydantic
+- Batch discovery and processing of input files
+- Exponential-backoff retries for transient OpenAI API failures
+- Requests-per-minute rate limiting
+- Token usage and estimated API cost tracking
+- Centralized logging for troubleshooting
+- Configurable prompts, models, limits, and paths
+- CSV output suitable for analytics and reporting
+- Modular processors and schemas that can be extended to new use cases
 
-LLM Manager
-Acts as a centralized interface for all LLM interactions.
-Responsibilities include:
-API communication
-Structured output parsing
-Response validation
+## Architecture
 
-Retry Handler
-Automatically retries failed API requests to improve reliability.
+~~~mermaid
+flowchart TD
+    A[Audio recordings] --> B[Audio processor]
+    C[Business documents] --> D[Document processor]
+    B --> E[Centralized LLM manager]
+    D --> E
+    E --> F[Pydantic validation]
+    E --> G[Retry and rate limiting]
+    E --> H[Usage and cost tracking]
+    F --> I[Structured CSV outputs]
+    G --> J[Application logs]
+~~~
 
-Rate Limiter
-Controls API request frequency and helps prevent rate limit errors.
+## Processing flow
 
-Cost Tracker
-Tracks:
-Number of requests
-Input tokens
-Output tokens
-Estimated API cost
+### Audio pipeline
 
-Logger
-Provides centralized logging for monitoring and debugging.
+    WAV customer call
+          ↓
+    Base64 audio encoding
+          ↓
+    OpenAI audio model
+          ↓
+    CustomerCallSummary validation
+          ↓
+    data/output/customer_call_analysis.csv
 
-Technologies Used
-Python
-OpenAI GPT-4.1
-Pydantic
-Pandas
-tqdm
-TOML
-dotenv
+The generated record contains:
 
-Running the Project
-Step 1
-Clone the repository.
-git clone <repository-url>
+| Field | Description |
+|---|---|
+| customer_name | Customer name mentioned in the conversation |
+| issue_category | Primary support issue |
+| summary | Concise conversation summary |
+| resolution | Resolution or next action |
+| sentiment | Overall customer sentiment |
 
-Step 2
-Install the dependencies.
-pip install -r requirements.txt
+### Document pipeline
 
-Step 3
-Configure the environment variables.
-OPENAI_API_KEY=your_api_key
+    Invoice or business document
+          ↓
+    OpenAI file upload
+          ↓
+    GPT-4.1 structured extraction
+          ↓
+    InvoiceDetails validation
+          ↓
+    data/output/customer_document_analysis.csv
 
-Step 4
-Place your input files inside:
-data/input/audio/
-and
-data/input/documents/
+The generated record contains:
 
-Step 5
-Run the pipeline.
-python main.py
+| Field | Description |
+|---|---|
+| invoice_number | Invoice identifier |
+| invoice_date | Invoice date |
+| vendor_name | Vendor or company name |
+| total_amount | Total invoice amount |
 
-Sample Output
-Audio Output
-Customer Name
-Issue Category
-Summary
-Resolution
-Sentiment
-John Smith
-Billing
-Incorrect charge reported
-Refund initiated
-Neutral
+## Technology stack
 
+| Area | Technology |
+|---|---|
+| Language | Python |
+| AI | OpenAI API, GPT-4.1, gpt-audio-1.5 |
+| Validation | Pydantic |
+| Data processing | Pandas |
+| Document support | PyMuPDF, python-docx |
+| Configuration | TOML, python-dotenv |
+| Token accounting | tiktoken |
+| Progress tracking | tqdm |
 
-Document Output
-Invoice Number
-Invoice Date
-Vendor Name
-Total Amount
-INV-2026-89412
-July 29, 2026
-Apex Global Logistics Inc.
-$1,450.00 USD
+## Project structure
 
+    .
+    ├── data/
+    │   ├── input/
+    │   │   ├── audio/
+    │   │   └── documents/
+    │   └── output/
+    ├── logs/
+    ├── notebooks/
+    ├── prompts/
+    │   ├── audio_prompt.txt
+    │   └── document_prompt.txt
+    ├── src/
+    │   ├── schemas/
+    │   │   ├── audio_schema.py
+    │   │   └── document_schema.py
+    │   ├── audio_processor.py
+    │   ├── config.py
+    │   ├── cost_tracker.py
+    │   ├── document_processor.py
+    │   ├── llm_manager.py
+    │   ├── logger.py
+    │   ├── rate_limiter.py
+    │   ├── retry_handler.py
+    │   └── utils.py
+    ├── config.toml
+    ├── main.py
+    ├── requirements.txt
+    └── README.md
 
-Learning Outcomes
-By completing this project, learners will understand how to:
-Build multimodal AI applications
-Process audio using LLMs
-Process business documents using LLMs
-Generate structured outputs with Pydantic
-Design reusable AI pipelines
-Implement retry mechanisms
-Track API usage and cost
-Build production-ready GenAI workflows
+## Getting started
 
-Future Enhancements
-Potential extensions for this project include:
-Image understanding
-Email processing
-OCR integration
-Batch processing
-Database integration
-REST API deployment with FastAPI
-Docker containerization
-Cloud deployment
-Human-in-the-loop validation
-Dashboard for analytics
+### Prerequisites
 
-License
-This project is intended for educational purposes and demonstrates enterprise-grade multimodal AI workflow design using Large Language Models.
+- Python 3.11 recommended
+- An OpenAI API key
+- At least one WAV file and one supported document to process
+
+### 1. Clone the repository
+
+    git clone https://github.com/kashishsingh98/MultimodalCustomerInteractionInteligence.git
+    cd MultimodalCustomerInteractionInteligence
+
+### 2. Create and activate a virtual environment
+
+macOS or Linux:
+
+    python3.11 -m venv .venv
+    source .venv/bin/activate
+
+Windows PowerShell:
+
+    py -3.11 -m venv .venv
+    .venv\Scripts\Activate.ps1
+
+### 3. Install dependencies
+
+    pip install -r requirements.txt
+
+### 4. Configure the API key
+
+Create a file named **.env** in the project root:
+
+    OPENAI_API_KEY=your_openai_api_key
+
+The file is excluded from Git and should never be committed.
+
+### 5. Add input files
+
+- Place WAV recordings in **data/input/audio/**
+- Place invoices or supported documents in **data/input/documents/**
+
+The current pipeline expects input in both directories.
+
+### 6. Run the pipeline
+
+    python main.py
+
+Generated files are written to:
+
+- **data/output/customer_call_analysis.csv**
+- **data/output/customer_document_analysis.csv**
+
+Runtime logs are written under **logs/**.
+
+## Reliability and observability
+
+The central LLM manager applies shared operational controls to model requests:
+
+- Retries rate-limit, timeout, connection, and internal-server failures
+- Uses configurable exponential backoff
+- Enforces a configurable request-per-minute limit
+- Records token usage and estimates API cost
+- Logs processing activity and failures
+- Tracks completed and failed files in the generated CSVs
+
+These settings can be changed in **config.toml**.
+
+## Example output
+
+### Customer call analysis
+
+| customer_name | issue_category | summary | resolution | sentiment |
+|---|---|---|---|---|
+| John Smith | Billing | Customer reported an incorrect charge | Refund initiated | Neutral |
+
+### Invoice extraction
+
+| invoice_number | invoice_date | vendor_name | total_amount |
+|---|---|---|---|
+| INV-2026-89412 | July 29, 2026 | Apex Global Logistics Inc. | $1,450.00 USD |
+
+## Design highlights
+
+- **Separation of concerns:** audio, documents, model access, configuration, reliability, and schemas are isolated into focused modules.
+- **Schema-first extraction:** Pydantic models make AI responses predictable and easier to consume downstream.
+- **Configuration-driven behavior:** model, retry, rate-limit, cost, logging, and path settings are externalized.
+- **Extensible processing:** new modalities and schemas can be added without redesigning the entire pipeline.
+
+## Roadmap
+
+- REST API using FastAPI
+- Database-backed processing history
+- Docker packaging and cloud deployment
+- Asynchronous batch processing
+- Human-in-the-loop review
+- Analytics dashboard
+- Automated tests and CI
+- Additional modalities such as images and email
+
+## Security note
+
+This project sends selected input files to the configured OpenAI API. Do not use sensitive customer data without appropriate authorization, redaction, retention controls, and organizational security review.
+
+## License
+
+This repository is currently provided as an educational and portfolio project. Add a dedicated license file before reusing it in another project or distributing modified versions.
