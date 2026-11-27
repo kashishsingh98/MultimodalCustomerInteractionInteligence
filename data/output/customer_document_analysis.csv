@@ -1,0 +1,2 @@
+file_name,file_path,file_size_kb,status,invoice_number,invoice_date,vendor_name,total_amount
+sample_invoice.pdf,/Users/rishavkumar/Desktop/GenAI_Projects/MultimodalCustomerInteractionInteligence/data/input/documents/sample_invoice.pdf,16.36,Completed,INV-2026-89412,"July 29, 2026",Apex Global Logistics Inc.,"$1,450.00 USD"
