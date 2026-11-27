@@ -1,0 +1,106 @@
+conversation_id,scenario,transcript,audio_file_name,audio_generated
+1,Technical support,"Customer: Hi there, I’m having trouble connecting my laptop to my home Wi-Fi. Can you help me out?
+
+Agent: Hello! Of course, I’d be happy to assist you. Can you tell me what happens when you try to connect? Are you seeing any error messages?
+
+Customer: Yes, it keeps saying “Can’t connect to this network.” I’ve tried restarting my laptop but it didn’t help.
+
+Agent: Thank you for letting me know. Just to check, are other devices able to connect to your Wi-Fi without issues?
+
+Customer: Yeah, my phone and tablet both work fine.
+
+Agent: Got it. On your laptop, have you tried forgetting the network and reconnecting? Sometimes stale settings can cause this problem.
+
+Customer: I haven’t tried that yet. How do I do that?
+
+Agent: No problem. If you’re using Windows, go to Settings, then Network & Internet, and select Wi-Fi. Click on ""Manage known networks,"" select your Wi-Fi network, and hit ""Forget."" Then try connecting again from the Wi-Fi list.
+
+Customer: Okay, I’ve done that. Let me try to reconnect... All right, it looks like it’s working now!
+
+Agent: That’s great to hear! Sometimes old credentials can cause connection issues. Is there anything else I can help you with today?
+
+Customer: No, that was all. Thank you so much for your help!
+
+Agent: You’re very welcome! If you have any more questions in the future, don’t hesitate to reach out. Have a wonderful day!",call_001.wav,False
+2,Billing issue,"Customer: Hi, good afternoon. I’m having a problem with my latest bill and was hoping you could help me sort it out.
+
+Agent: Good afternoon! I’d be happy to help. Could you tell me a bit more about the issue you’re experiencing with your bill?
+
+Customer: Sure. I just received my statement, and I noticed an extra $20 charge that I don’t recognize. It’s listed as a “premium support fee,” but I don’t remember signing up for anything like that.
+
+Agent: Thank you for letting me know. I apologize for any confusion that’s caused. Let me pull up your account to take a closer look. Can you please verify your full name and the last four digits of your account number?
+
+Customer: Of course. My name is Jennifer Brown, and the last four digits are 3852.
+
+Agent: Thank you, Jennifer. One moment while I review your recent transactions... Okay, I do see the $20 premium support fee applied to your account. According to our records, it was added automatically when you contacted technical support last month. Do you recall speaking with one of our tech agents at that time?
+
+Customer: I did call in, but no one mentioned there’d be a charge, and I definitely didn’t agree to a premium service.
+
+Agent: I understand, and I apologize for the lack of clarity. What I can do is submit a request to remove the premium support fee from your account and have the $20 credited back to you. In addition, I'll ensure that the premium support service is canceled so you won't be billed again. Would that be okay?
+
+Customer: That would be great, thank you. I just want to make sure I’m not signed up for anything extra in the future.
+
+Agent: Absolutely, Jennifer. I’ve processed the credit and canceled the premium support on your account. You’ll see the $20 refund on your statement within 3–5 business days. Is there anything else I can assist you with today?
+
+Customer: No, that’s everything. Thank you so much for your help!
+
+Agent: My pleasure! Thank you for reaching out, and have a wonderful rest of your day.",call_002.wav,False
+3,Delivery delay,"Customer: Hi there, I was wondering if you could help me with my order. It’s showing that it was supposed to arrive yesterday, but I still haven’t received it.
+
+Agent: Hello! I’m sorry to hear about the delay with your delivery. I’d be happy to help you get this sorted out. Could you please provide me with your order number?
+
+Customer: Sure, it’s #4125769.
+
+Agent: Thank you for that information. Let me look up your order… I see here your package was scheduled for delivery yesterday. Has there been any update or notification from the shipping carrier?
+
+Customer: No, I haven’t received any emails or texts from them. The tracking just says “in transit.”
+
+Agent: Thank you for letting me know. Sometimes packages can get delayed due to weather or unexpected shipping issues. I’ll reach out to the courier for an update on your behalf. In the meantime, would you prefer a replacement shipped to you if the package is confirmed lost, or would you prefer a refund?
+
+Customer: If it’s lost, I’d rather get a replacement, please.
+
+Agent: Absolutely, I’ll make sure that happens if the package cannot be located. I’ll send you an update within the next 24 hours once I hear back from the courier. Is there anything else I can assist you with today?
+
+Customer: No, that’s all for now. Thanks for your help.
+
+Agent: You’re very welcome! I apologize again for the delay, and thank you for your patience. Have a great day, and we’ll be in touch soon.",call_003.wav,False
+4,Subscription cancellation,"Customer: Hi there, I’d like to cancel my subscription, please.
+
+Agent: Hello! I’m happy to help you with that. Before we proceed, may I have your name and the email address associated with your account?
+
+Customer: Sure, my name is Emily Park and my email is emily.park@gmail.com.
+
+Agent: Thank you, Emily. Just to confirm, is there a specific reason you’d like to cancel your subscription? Any feedback would really help us improve.
+
+Customer: Honestly, I just haven’t been using the service as much as I thought I would. The price is a bit much for me right now.
+
+Agent: Thank you for sharing that. I completely understand. I can start the cancellation process for you right away. Would you like your subscription to remain active until the end of your current billing cycle, or would you prefer to cancel it immediately?
+
+Customer: I’d rather have it cancel immediately, if possible.
+
+Agent: Certainly, Emily. I’ve gone ahead and processed your immediate cancellation. You’ll receive a confirmation email shortly, and you won’t be billed again. Is there anything else I can help you with today?
+
+Customer: No, that’s everything. Thanks for your help!
+
+Agent: You’re very welcome, Emily. Thank you for giving us a try. Have a great day!",call_004.wav,False
+5,Customer complaint,"Customer: Hi there, I recently ordered a pair of headphones from your website, but I received the wrong model. Could you help me with this?
+
+Agent: Hello! I’m really sorry for the mix-up with your order. I’d be happy to help you get this sorted. Could you please let me know your order number and which model you received instead of the one you ordered?
+
+Customer: Sure, my order number is 14785, and I ordered the SoundMax Pro, but I received the SoundMax Lite instead.
+
+Agent: Thank you for providing those details. Just to confirm, the package was sealed and you haven’t used the headphones yet, correct?
+
+Customer: Yes, that’s right, I haven’t opened the package.
+
+Agent: Great, thanks for confirming. Here’s what we can do: I’ll arrange for a prepaid return label to be sent to your email so you can send the wrong model back. Once the shipment is on its way, we’ll send the correct SoundMax Pro headphones to you right away. Does that work for you?
+
+Customer: That sounds good, thanks. How long will it take to get the replacement?
+
+Agent: As soon as you drop off the return package and we receive the tracking update, we’ll ship your correct headphones within one business day. Depending on your location, you should receive them in two to three days after that.
+
+Customer: Okay, perfect. I appreciate your help!
+
+Agent: Of course, happy to help! You’ll receive the return label in your email shortly, along with instructions. If you have any other questions or concerns, feel free to reach out. Have a great day!
+
+Customer: Thank you, you too!",call_005.wav,False
